@@ -1,0 +1,18 @@
+# C# only: renames enum members that clash with members the C# generator adds to every open enum class
+# (Value, Equals, Values, Of, ToString, GetHashCode, IsKnown). A clash fails the build with CS0102.
+# The values sent to and received from the API don't change.
+overlay: 1.0.0
+info:
+    title: C# enum member names
+    version: 1.0.0
+actions:
+    - target: $.components.schemas.AdsConversionUrlRule.properties.match_type
+      description: EQUALS clashes with Equals()
+      update:
+          x-speakeasy-enums:
+              EQUALS: EQUAL_TO
+    - target: $.components.schemas.PropertyCategoryrating.properties.category
+      description: VALUE clashes with the Value property
+      update:
+          x-speakeasy-enums:
+              VALUE: VALUE_FOR_MONEY
